@@ -1,0 +1,408 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Leaf Disease Detector</title>
+  <style>
+    :root {
+      --bg: #e7f6ee;
+      --accent: #4caf7a;
+      --accent-soft: #f4fff9;
+      --border: rgba(0, 0, 0, 0.08);
+      --text-main: #10271f;
+      --text-muted: #5f7269;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      font-size: 17px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Top bar */
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #ffffffcc;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 20px;
+    }
+
+    .nav-title span.icon {
+      font-size: 22px;
+    }
+
+    .nav-links a {
+      margin-left: 16px;
+      font-size: 16px;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Page layout */
+
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 20px 40px;
+    }
+
+    section {
+      margin-bottom: 32px;
+    }
+
+    /* Header section (top) */
+
+    .header-section {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (max-width: 800px) {
+      .header-section {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .header-left {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 200px;
+      border: 1px solid var(--border);
+    }
+
+  .header-img {
+   width: 100%;
+   max-width: 460px;
+   border-radius: 20px;
+   display: block;
+   margin: 0 auto;
+   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .header-right-title {
+      font-size: 38px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .header-right-text {
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* How it works */
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .step-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 14px 14px 12px;
+      border: 1px solid var(--border);
+      font-size: 15px;
+    }
+
+    .step-card h3 {
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .step-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Upload + prediction band */
+
+    .interaction-band {
+      margin-top: 8px;
+      background: #cff0da;
+      border-radius: 22px;
+      padding: 18px 18px 20px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .interaction-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 800px) {
+      .interaction-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .box-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .upload-box,
+    .prediction-box {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .upload-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: white;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      margin: 0 auto 10px;
+    }
+
+    .upload-label span.icon {
+      font-size: 18px;
+    }
+
+    #fileInput {
+      display: none;
+    }
+
+    .hint {
+      font-size: 14px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .preview-area {
+      flex: 1;
+      border-radius: 12px;
+      border: 1px dashed rgba(0, 0, 0, 0.15);
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+
+    .preview-empty {
+      font-size: 14px;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .preview-img {
+      max-width: 100%;
+      max-height: 170px;
+      border-radius: 10px;
+      object-fit: cover;
+      display: none;
+    }
+
+    #status {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    #result {
+      font-size: 15px;
+    }
+
+    #result h3 {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    #result p {
+      margin-bottom: 4px;
+    }
+
+    #result ol {
+      padding-left: 20px;
+    }
+
+    #result li {
+      font-size: 14px;
+    }
+
+    .care-card {
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      font-size: 14px;
+    }
+
+    .small-note {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    footer {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Top bar -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="nav-title">
+        <span class="icon">🌿</span>
+        <span>Leaf Disease Detector</span>
+      </div>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/diseases">Diseases</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page">
+    <!-- Header section -->
+    <section class="header-section">
+      <img src="/static/leaf_header.png" class="header-img" alt="Leaf image">
+      <div>
+        <div class="header-right-title">
+          Scan a leaf.<br>
+          Understand the disease. <br>
+          Take action early.
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section>
+      <div class="section-title">How it works</div>
+      <div class="steps-row">
+        <div class="step-card">
+          <h3>1. Capture / upload</h3>
+          <p>Take a clear photo of a single leaf and upload it using the button below.</p>
+        </div>
+        <div class="step-card">
+          <h3>2. Sent to backend</h3>
+          <p>The browser sends the image to the Flask API endpoint <code>/predict</code>.</p>
+        </div>
+        <div class="step-card">
+          <h3>3. Model predicts</h3>
+          <p>Python preprocesses the image and runs it through a CNN model.</p>
+        </div>
+        <div class="step-card">
+          <h3>4. Result & care tips</h3>
+          <p>The predicted class, confidence and simple prevention advice are returned.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upload & prediction -->
+    <section class="interaction-band">
+      <div class="interaction-grid">
+        <!-- Upload column -->
+        <div>
+          <div class="box-title">Upload image</div>
+          <div class="upload-box">
+            <label for="fileInput" class="upload-label">
+              <span>Select leaf image</span>
+            </label>
+            <p class="hint">Supported: JPG, PNG. Keep the leaf in focus.</p>
+
+            <div class="preview-area">
+              <div class="preview-empty" id="previewEmpty">
+                No image selected yet.
+              </div>
+              <img id="preview" class="preview-img" src="" alt="Leaf preview">
+            </div>
+            <div id="status">Idle – waiting for an image.</div>
+          </div>
+        </div>
+
+        <!-- Prediction column -->
+        <div>
+          <div class="box-title">Prediction</div>
+          <div class="prediction-box">
+            <div id="result">
+              <p class="preview-empty">
+                After you upload an image, the prediction and care instructions will appear here.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Hidden file input for JS -->
+  <input type="file" id="fileInput" accept="image/*">
+
+  <script src="/static/script.js"></script>
+</body>
+</html>

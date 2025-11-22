@@ -1,0 +1,163 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Disease Guide · Leaf Disease Detector</title>
+  <style>
+    :root {
+      --bg: #e7f6ee;
+      --accent: #4caf7a;
+      --text-main: #10271f;
+      --text-muted: #5f7269;
+      --border: rgba(0, 0, 0, 0.08);
+      --card-bg: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      font-size: 17px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #ffffffcc;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 20px;
+    }
+
+    .nav-title span.icon {
+      font-size: 22px;
+    }
+
+    .nav-links a {
+      margin-left: 16px;
+      font-size: 16px;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 20px 40px;
+    }
+
+    .page-header {
+      margin-bottom: 24px;
+    }
+
+    .page-title {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .page-subtitle {
+      font-size: 16px;
+      color: var(--text-muted);
+    }
+
+    .disease-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .disease-card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      padding: 14px 14px 12px;
+      font-size: 15px;
+    }
+
+    .disease-name {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .disease-text {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    footer {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 24px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="nav-title">
+        <span class="icon">🌿</span>
+        <span>Leaf Disease Detector</span>
+      </div>
+      <div class="nav-links">
+        <a href="/">Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page">
+    <header class="page-header">
+      <h1 class="page-title">Disease guide</h1>
+      <p class="page-subtitle">
+        These are the plant–disease classes used in the model.<br>
+        Below we have mentioned a bit about them as well as some preventive measures
+      </p>
+    </header>
+
+    <section class="disease-list">
+      {% for d in diseases %}
+        <article class="disease-card">
+          <h2 class="disease-name">{{ d.name }}</h2>
+          <p class="disease-text">{{ d.info }}</p>
+        </article>
+      {% endfor %}
+    </section>
+
+  </div>
+</body>
+</html>
